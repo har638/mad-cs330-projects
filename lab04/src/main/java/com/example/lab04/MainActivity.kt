@@ -49,7 +49,7 @@ class MainActivity : AppCompatActivity() {
         etDisplayName.setText(prefs.getString("display_name", ""))
         swNotifications.isChecked = prefs.getBoolean("notifications_enabled", false)
         val language = prefs.getString("language", "English") ?: "English"
-        val adapter = spinnerLanguage.adapter as ArrayAdapter<*>
+        val adapter = spinnerLanguage.adapter as ArrayAdapter<CharSequence>
         spinnerLanguage.setSelection(adapter.getPosition(language))
     }
 

@@ -16,6 +16,6 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="16dp"
-        android:text="Add this app's widget to the home screen (long-press the home screen → Widgets) and tap \"Refresh / Alert\" to post the notification. The permission dialog appears here on Android 13+." />
+        android:text="Add this app's widget to the home screen (long-press the home screen → Widgets) and tap &quot;Refresh / Alert&quot; to post the notification. The permission dialog appears here on Android 13+." />
 
 </LinearLayout>
