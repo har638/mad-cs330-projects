@@ -6,6 +6,7 @@ import android.widget.Button
 import android.widget.EditText
 import android.widget.Switch
 import android.widget.Toast
+import androidx.appcompat.app.AppCompatDelegate
 import androidx.appcompat.app.AppCompatActivity
 
 class MainActivity : AppCompatActivity() {
@@ -20,6 +21,11 @@ class MainActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+
+        // Apply the saved Dark Mode theme BEFORE inflating the UI so the screen
+        // never flashes the wrong theme (no-op when the mode is already active)
+        applyTheme(prefs.getBoolean("dark_mode", false))
+
         setContentView(R.layout.activity_main)
 
         etUsername = findViewById(R.id.etUsername)
@@ -41,6 +47,7 @@ class MainActivity : AppCompatActivity() {
             .putString("username", etUsername.text.toString())
             .putBoolean("dark_mode", swDarkMode.isChecked)
             .apply()
+        applyTheme(swDarkMode.isChecked)   // the switch now really changes the theme
         Toast.makeText(this, "Preferences saved!", Toast.LENGTH_SHORT).show()
     }
 
@@ -48,5 +55,13 @@ class MainActivity : AppCompatActivity() {
     private fun restorePreferences() {
         etUsername.setText(prefs.getString("username", ""))
         swDarkMode.isChecked = prefs.getBoolean("dark_mode", false)
+        applyTheme(swDarkMode.isChecked)
+    }
+
+    // Actually apply the Dark Mode switch: Theme.Material3.DayNight follows this mode
+    private fun applyTheme(darkMode: Boolean) {
+        AppCompatDelegate.setDefaultNightMode(
+            if (darkMode) AppCompatDelegate.MODE_NIGHT_YES else AppCompatDelegate.MODE_NIGHT_NO
+        )
     }
 }
